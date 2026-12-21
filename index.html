@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100d1a"><title>ROYALE — Download oficial</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#30204d 0,transparent 55%),#100d1a;color:#f5f2ff;font:16px/1.6 system-ui,sans-serif;min-height:100dvh}main{width:min(100% - 40px,520px);margin:auto;padding:34px 0 42px}header{display:flex;align-items:center;gap:12px;border-bottom:1px solid #ffffff18;padding-bottom:23px}.mark{display:grid;place-items:center;width:40px;height:44px;background:linear-gradient(150deg,#f9d477,#be7a25);clip-path:polygon(50% 0,96% 23%,96% 73%,50% 100%,4% 73%,4% 23%);color:#211528;font-weight:1000;font-size:27px}.brand{font-weight:900;letter-spacing:.17em;color:#f3cf76;font-size:19px}h1{font-size:clamp(36px,8vw,52px);letter-spacing:-.05em;line-height:1.04;margin:42px 0 14px}p{color:#b9b2c8;margin:0 0 18px}.panel{background:linear-gradient(145deg,#252037,#191625);border:1px solid #8a6ac34d;border-radius:18px;padding:23px;margin-top:27px;box-shadow:0 16px 60px #0004}.status{font-size:14px;color:#cbb2ff;margin:0 0 8px}.status.ready{color:#9ee7b1}h2{font-size:22px;margin:0 0 4px;letter-spacing:-.02em}.data{display:flex;gap:22px;border-top:1px solid #ffffff15;padding:16px 0;margin:18px 0 4px;flex-wrap:wrap}.data div{flex:1;min-width:120px}.data small{display:block;color:#aaa2bb;font-size:13px}.data strong{display:block;font-size:17px;margin-top:4px}.download{display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(110deg,#ffdd82,#e9aa39);padding:16px 12px;border-radius:10px;color:#211527;text-decoration:none;font-weight:850;text-align:center;min-height:56px}.download[aria-disabled=true]{background:#443953;color:#b9b0c4;pointer-events:none}.help{margin-top:29px}.help h2{font-size:19px}ol{color:#c9c3d6;padding-left:23px}li{margin:8px 0}footer{border-top:1px solid #ffffff18;margin-top:25px;padding-top:18px;color:#9b92aa;font-size:13px}.hint{margin:12px 0 0;color:#b9b2c8;font-size:13px}a:focus-visible{outline:3px solid #c29cff;outline-offset:4px}.download svg{width:20px;height:20px}button{background:none;color:#d8bcff;border:0;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+</style></head>
+<body><main><header><span class="mark" aria-hidden="true">R</span><span class="brand">ROYALE</span></header>
+<h1>Entre no<br>ROYALE.</h1><p>Baixe a versão beta oficial para Android e participe dos testes.</p>
+<section class="panel" aria-labelledby="release-title"><p id="status" class="status" role="status">Consultando a última compilação…</p><h2 id="release-title">ROYALE para Android</h2><p>APK completo · sem arquivo ZIP</p><div class="data"><div><small>Tamanho</small><strong id="size">—</strong></div><div><small>Publicado</small><strong id="date">—</strong></div></div><a id="download" class="download" aria-disabled="true" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Baixar APK</a><p class="hint" id="hint">A página exibe a última compilação publicada com sucesso.</p></section>
+<section class="help"><h2>Como instalar</h2><ol><li>Toque em Baixar APK e aguarde o download completo.</li><li>Abra o arquivo <strong>ROYALE-debug.apk</strong> em Downloads.</li><li>Use o instalador do Android. Não extraia o APK.</li></ol><p>Se houver erro, envie um print da mensagem para a equipe de testes.</p></section><footer>ROYALE · Programa Beta</footer></main>
+<script>
+const repo='laranahuany952-create/ROYALE-Downloadss';
+const url='https://github.com/'+repo+'/releases/latest/download/ROYALE-debug.apk';
+const el=id=>document.getElementById(id); const link=el('download');
+function enable(href){link.href=href;link.removeAttribute('aria-disabled');link.removeAttribute('tabindex');}
+async function refresh(){try{
+ const res=await fetch('https://api.github.com/repos/'+repo+'/releases/latest',{cache:'no-store'});
+ if(res.status===404){el('status').textContent='Aguardando a primeira publicação';return;}
+ if(!res.ok)throw Error('status');
+ const data=await res.json(); const apk=data.assets.find(a=>a.name==='ROYALE-debug.apk'&&a.size>0&&a.state==='uploaded');
+ if(!apk){el('status').textContent='Nenhum APK disponível nesta versão';return;}
+ const assetURL=new URL(apk.browser_download_url);if(assetURL.origin!=='https://github.com'||!assetURL.pathname.startsWith('/'+repo+'/releases/download/'))throw Error('invalid link');
+ el('status').textContent='Versão disponível';el('status').classList.add('ready');
+ el('release-title').textContent=data.name||data.tag_name;el('size').textContent=(apk.size/1000000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' MB';
+ el('date').textContent=new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeZone:'America/Sao_Paulo'}).format(new Date(data.published_at));
+ enable(apk.browser_download_url);
+ }catch(e){el('status').textContent='Não foi possível consultar a versão';el('hint').textContent='Você pode tentar o link oficial da última publicação.';enable(url);}}
+refresh();document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+</script></body></html>
